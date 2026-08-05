@@ -1,0 +1,75 @@
+﻿@model WebAppMVcDover.Models.EmpModel
+
+@{
+    ViewData["Title"] = "Employee Registration";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
+
+            <div class="card shadow-lg border-0 rounded-4">
+
+                <div class="card-header bg-primary text-white text-center rounded-top-4">
+                    <h3>Employee Registration</h3>
+                </div>
+
+                <div class="card-body p-4">
+
+                    <form asp-controller="Emp" asp-action="AddEmp" method="post">
+                        <div class="mb-3">
+                            <label asp-for="EmpName" class="form-label fw-bold"></label>
+                            <input asp-for="EmpName" class="form-control" placeholder="Enter Employee Name" />
+                            <span asp-validation-for="EmpName" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="EmpEmail" class="form-label fw-bold"></label>
+                            <input asp-for="EmpEmail"
+                                   type="email"
+                                   class="form-control"
+                                   placeholder="Enter Email Address" />
+                            <span asp-validation-for="EmpEmail" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Password" class="form-label fw-bold"></label>
+                            <input asp-for="Password"
+                                   type="password"
+                                   class="form-control"
+                                   placeholder="Enter Password" />
+                            <span asp-validation-for="Password" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Dob" class="form-label fw-bold"></label>
+                            <input asp-for="Dob" type="date" class="form-control" />
+                            <span asp-validation-for="Dob" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-between">
+
+                            <button type="submit" class="btn btn-success px-4">
+                                Save Employee
+                            </button>
+
+                            <button type="reset" class="btn btn-secondary px-4">
+                                Reset
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <div class="card-footer text-center text-muted">
+                    ASP.NET Core MVC - Employee Module
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+

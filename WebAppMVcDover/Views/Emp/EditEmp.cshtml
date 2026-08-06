@@ -1,0 +1,92 @@
+﻿@model WebAppMVcDover.Models.EmpModel
+
+@{
+    ViewData["Title"] = "Edit Employee";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+
+            <div class="card shadow-lg border-0 rounded-4">
+
+                <div class="card-header bg-warning text-dark text-center">
+                    <h3 class="mb-0">Edit Employee</h3>
+                </div>
+
+                <div class="card-body">
+
+                    <form asp-action="EditEmp" method="post">
+
+                        <!-- Hidden Employee ID -->
+                        <input asp-for="EmpID" type="hidden" />
+
+                        <div class="mb-3">
+                            <label asp-for="EmpID" class="form-label fw-bold"></label>
+                            <input asp-for="EmpID" class="form-control" readonly />
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="EmpName" class="form-label fw-bold"></label>
+                            <input asp-for="EmpName"
+                                   class="form-control"
+                                   placeholder="Enter Employee Name" />
+                            <span asp-validation-for="EmpName" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="EmpEmail" class="form-label fw-bold"></label>
+                            <input asp-for="EmpEmail"
+                                   type="email"
+                                   class="form-control"
+                                   placeholder="Enter Email Address" />
+                            <span asp-validation-for="EmpEmail" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Password" class="form-label fw-bold"></label>
+                            <input asp-for="Password"
+                                   type="password"
+                                   class="form-control"
+                                   placeholder="Enter Password" />
+                            <span asp-validation-for="Password" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Dob" class="form-label fw-bold"></label>
+                            <input asp-for="Dob" type="date" class="form-control" />
+                            <span asp-validation-for="Dob" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+
+                            <button type="submit" class="btn btn-warning px-4">
+                                Update Employee
+                            </button>
+
+                            <a asp-action="UsersList" class="btn btn-secondary">
+                                Back to List
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <div class="card-footer text-center text-muted">
+                    Employee Management System
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts
+{
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

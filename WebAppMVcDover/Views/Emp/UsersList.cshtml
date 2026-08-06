@@ -1,0 +1,122 @@
+﻿@model IList<WebAppMVcDover.Models.EmpModel>
+
+@{
+    ViewData["Title"] = "Employees List";
+}
+
+<div class="container mt-5">
+
+    <div class="row mb-4">
+        <div class="col">
+            <h2 class="text-primary fw-bold">
+                Employee Management
+            </h2>
+            <p class="text-muted">
+                List of all registered employees.
+            </p>
+        </div>
+
+        <div class="col text-end">
+            <a asp-action="AddEmp" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> Add Employee
+            </a>
+        </div>
+    </div>
+
+    <div class="card shadow">
+
+        <div class="card-header bg-dark text-white">
+            <h4 class="mb-0">Employee List</h4>
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover table-striped align-middle">
+
+                    <thead class="table-primary text-center">
+                        <tr>
+                            <th>Employee ID</th>
+                            <th>Employee Name</th>
+                            <th>Email</th>
+                            <th>Password</th>
+                            <th>Date of Birth</th>
+                            <th width="220">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @if (Model != null)
+                        {
+                            @foreach (var emp in Model)
+                            {
+                                <tr>
+
+                                    <td class="text-center">
+                                        @emp.EmpID
+                                    </td>
+
+                                    <td>
+                                        @emp.EmpName
+                                    </td>
+
+                                    <td>
+                                        @emp.EmpEmail
+                                    </td>
+
+                                    <td>
+                                        @emp.Password
+                                    </td>
+
+                                    <td class="text-center">
+                                        @emp.Dob
+                                    </td>
+
+                                    <td class="text-center">
+
+                                        <a asp-action="EditEmp"
+                                           asp-route-EmpID="@emp.EmpID"
+                                           class="btn btn-warning btn-sm">
+                                            Edit
+                                        </a>
+
+                                        <a asp-action="Details"
+                                           asp-route-EmpID="@emp.EmpID"
+                                           class="btn btn-info btn-sm text-white">
+                                            Details
+                                        </a>
+
+                                        <a asp-action="DeleteEmp"
+                                           asp-route-EmpID="@emp.EmpID"
+                                           class="btn btn-danger btn-sm"
+                                           onclick="return confirm('Are you sure you want to delete this employee?');">
+                                            Delete
+                                        </a>
+
+                                    </td>
+
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6" class="text-center text-danger fw-bold">
+                                    No employee records found.
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
